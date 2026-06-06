@@ -28,7 +28,11 @@
 
 ## Quick Start
 
-### 1. 打开工具
+### 0. 线上体验
+
+https://oops-debug.github.io/UCAS-Academic-Vocabulary-570/
+
+### 1. 本地打开
 
 直接用浏览器打开 HTML 文件：
 
