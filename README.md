@@ -33,7 +33,7 @@
 直接用浏览器打开 HTML 文件：
 
 ```bash
-open 国科大英语机考570速记V2.html
+open index.html
 ```
 
 也可以直接双击文件运行。
@@ -163,7 +163,7 @@ shownInFirstRound 是否已在第一轮出现过
 ```text
 .
 ├── README.md
-└── 国科大英语机考570速记V2.html
+└── index.html
 ```
 
 ## Implementation Highlights
