@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>UCAS学术词汇570</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            user-select: none;
+        }
+        body {
+            font-family: system-ui, 'Segoe UI', 'Roboto', 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(145deg, #f0f4ff 0%, #e6edf9 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 20px;
+        }
+        .card {
+            max-width: 750px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 56px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15), 0 6px 12px rgba(0, 0, 0, 0.05);
+            backdrop-filter: blur(2px);
+            overflow: hidden;
+            transition: transform 0.2s ease;
+            padding: 28px 28px 40px;
+        }
+        h1 {
+            font-size: 1.7rem;
+            margin: 0 0 6px 0;
+            color: #1a2c3e;
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .title-badge {
+            background: #2c5282;
+            color: white;
+            font-size: 0.75rem;
+            padding: 6px 14px;
+            border-radius: 60px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        .mode-badge {
+            background: #e9ecef;
+            color: #1e4668;
+            font-size: 0.75rem;
+            padding: 6px 14px;
+            border-radius: 60px;
+            font-weight: 600;
+            display: inline-block;
+        }
+        .stats {
+            background: #f1f5f9;
+            border-radius: 32px;
+            padding: 12px 20px;
+            margin: 20px 0 16px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #1e2f3f;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .mode-switch-panel {
+            background: #eef2ff;
+            border-radius: 60px;
+            padding: 6px 12px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            justify-content: center;
+            margin-top: 8px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+        .mode-btn {
+            background: white;
+            border: 1px solid #cbd5e1;
+            border-radius: 40px;
+            padding: 6px 18px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #2c3e50;
+            font-family: inherit;
+        }
+        .mode-btn.active {
+            background: #2c5282;
+            border-color: #2c5282;
+            color: white;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        .mode-btn.disabled-mode {
+            opacity: 0.5;
+            cursor: not-allowed;
+            background: #e2e8f0;
+            pointer-events: none;
+        }
+        .mode-hint {
+            font-size: 0.7rem;
+            color: #4a627a;
+            background: #ffffffaa;
+            padding: 2px 10px;
+            border-radius: 30px;
+        }
+        .word-panel {
+            background: white;
+            border-radius: 48px;
+            box-shadow: inset 0 1px 3px #0001, 0 12px 24px -12px rgba(0,0,0,0.2);
+            padding: 40px 20px;
+            margin: 16px 0 28px;
+            text-align: center;
+            border: 1px solid #ffffff88;
+        }
+        .english-word {
+            font-size: 3.2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #0f2b3d;
+            word-break: break-word;
+            background: linear-gradient(135deg, #1e4a76, #0f2b3d);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: none;
+        }
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 14px;
+            margin: 24px 0 24px;
+        }
+        .option-btn {
+            background: #ffffff;
+            border: 2px solid #cfdfed;
+            border-radius: 60px;
+            padding: 14px 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            text-align: center;
+            color: #1a3a55;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 2px 3px #0001;
+            font-family: inherit;
+        }
+        .option-btn:hover {
+            background: #eef3fc;
+            border-color: #6c9bc2;
+            transform: scale(0.98);
+        }
+        .option-btn:active {
+            background: #dce6f0;
+        }
+        .feedback {
+            background: #eef2fa;
+            border-radius: 48px;
+            padding: 14px 20px;
+            text-align: center;
+            font-weight: 500;
+            margin: 12px 0 8px;
+            font-size: 0.9rem;
+            color: #2c5282;
+        }
+        .next-indicator {
+            font-size: 0.8rem;
+            text-align: center;
+            color: #6c86a3;
+            margin-top: 12px;
+        }
+        button {
+            background: none;
+            border: none;
+        }
+        .reset-btn {
+            background: #dee5ed;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 500;
+            cursor: pointer;
+            margin-top: 12px;
+            margin-right: 10px;
+            color: #2c3e50;
+            transition: 0.2s;
+        }
+        .reset-btn:hover {
+            background: #cbd7e6;
+        }
+        .export-import {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        footer {
+            font-size: 0.7rem;
+            text-align: center;
+            margin-top: 20px;
+            color: #859dbb;
+        }
+        @media (max-width: 550px) {
+            .card { padding: 20px; }
+            .english-word { font-size: 2.4rem; }
+            .options-grid { grid-template-columns: 1fr; }
+        }
+        .correct-feedback {
+            background: #d1fae5;
+            color: #065f46;
+            border-left: 5px solid #22c55e;
+        }
+        .wrong-feedback {
+            background: #ffe4e2;
+            color: #991b1b;
+            border-left: 5px solid #ef4444;
+        }
+        .mastered-badge {
+            background: #d9f99d;
+            color: #3f6212;
+            font-size: 0.7rem;
+            padding: 2px 10px;
+            border-radius: 30px;
+            margin-left: 8px;
+        }
+    </style>
+</head>
+<body>
+<div class="card" id="app">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+        <h1>📖 ucas学术词汇570 <span class="title-badge">AWL高频</span></h1>
+        <div><span class="mode-badge" id="modeLabel">🔵 第一轮 · 轮询</span></div>
+    </div>
+
+    <div class="stats">
+        <div>📊 本轮进度: <strong id="progressDisplay">0 / 570</strong></div>
+        <div>⚠️ 累计错词总数: <strong id="totalErrors">0</strong></div>
+        <div>🎯 复习策略: <strong id="reviewHint">-</strong></div>
+    </div>
+
+    <!-- 模式切换面板 (仅一轮结束后启用) -->
+    <div class="mode-switch-panel" id="modeSwitchPanel">
+        <span class="mode-hint">📌 复习模式</span>
+        <button class="mode-btn" id="weightedModeBtn">⚖️ 混合模式 (加权)</button>
+        <button class="mode-btn" id="mistakeModeBtn">❌ 错题模式 (错题加权)</button>
+    </div>
+
+    <div class="word-panel">
+        <div class="english-word" id="currentWord">loading...</div>
+        <div id="masteryTag" style="margin-top: 12px; font-size: 0.8rem;"></div>
+    </div>
+
+    <div class="options-grid" id="optionsContainer">
+        <button class="option-btn">选项一</button>
+        <button class="option-btn">选项二</button>
+        <button class="option-btn">选项三</button>
+        <button class="option-btn">选项四</button>
+    </div>
+
+    <div class="feedback" id="feedbackMsg">✨ 点击选项开始学习，答对累积正确次数，答错归零并增加错误计数</div>
+    <div class="next-indicator" id="nextHint">⏳ 回答后自动加载下一单词</div>
+    <div class="export-import">
+        <button class="reset-btn" id="resetBtn">🔄 重置全部进度</button>
+        <button class="reset-btn" id="exportBtn">📁 导出记录</button>
+        <button class="reset-btn" id="importBtn">📂 导入记录</button>
+        <input type="file" id="importFileInput" style="display:none" accept=".json">
+    </div>
+    <footer>⭐ 第一轮：每个单词公平出现一次（随机顺序）。完成后可切换复习模式：<strong>混合模式</strong>(全未掌握单词加权) / <strong>错题模式</strong>(仅错词加权，无错题自动切回混合)。<br>📌 已掌握单词不再出现，错题模式错误次数越高出现概率越大。</footer>
+</div>
+
+<script>
+    // --------------------------------------------------------------
+    // 学术词汇库（570词）
+    // --------------------------------------------------------------
+    const wordPairs = [
+        ["analysis","分析"],["approach","方法"],["area","地区领域"],["assessment","评价"],["assume","假设"],["authority","权威"],["available","可提供的"],["benefit","好处，受益"],["concept","概念"],["consistent","一致的"],["constitutional","宪法的"],["context","环境"],["contract","合同"],["create","创造"],["data","数据"],["definition","定义"],["derived","由来，派生"],["distribution","分布"],["economic","经济的"],["environment","环境"],["establish","建立"],["estimate","估计"],["evidence","证据"],["export","出口"],["factors","因素"],["financial","金融的"],["formula","公式"],["function","功能"],["identified","确认的"],["income","收入"],["indicate","指出"],["individual","个人的"],["interpretation","理解"],["involved","涉及到"],["issues","问题"],["labour","劳动力"],["legal","合法的"],["legislation","立法"],["major","主要的专业"],["method","方法"],["occur","出现"],["percent","百分之"],["period","时期"],["policy","政策"],["principle","原则"],["procedure","步骤"],["process","过程，处理"],["required","必须的"],["research","研究"],["response","回应"],["role","角色，作用"],["section","部分"],["sector","行业区域"],["significant","重要的"],["similar","相似的"],["source","源头"],["specific","具体的"],["structure","结构"],["theory","理论"],["variables","变量"],
+        ["achieve","获得"],["acquisition","收购获得"],["administration","管理"],["affect","影响"],["appropriate","合适的"],["aspects","方面"],["assistance","协助"],["categories","种类"],["chapter","章节"],["commission","委托"],["community","社区"],["complex","组成的，合成的"],["computer","电脑"],["conclusion","结论"],["conduct","做"],["consequences","后果"],["construction","建设"],["consumer","顾客"],["credit","信用"],["cultural","文化的"],["design","设计"],["distinction","区别"],["elements","元素"],["equation","等式"],["evaluation","评价"],["features","特点"],["final","最后的"],["focus","关注"],["impact","影响"],["injury","受伤"],["institute","协会"],["investment","投资"],["items","项目条款"],["journal","期刊"],["maintenance","维修"],["normal","正常的"],["obtained","获得"],["participation","参与"],["perceive","认识到"],["positive","积极的"],["potential","潜在的"],["previous","之前的"],["primary","主要的"],["purchase","购买"],["range","范围"],["region","地区"],["regulations","规则"],["relevant","相关的"],["resident","定居者"],["resources","资源"],["restricted","受限"],["security","安全"],["sought","寻找（过去式）"],["select","挑选"],["site","选址"],["strategies","策略"],["survey","调查"],["text","文本"],["traditional","传统的"],["transfer","转移"],
+        ["alternative","可供选择的"],["circumstance","环境"],["comments","评论"],["compensation","补偿"],["components","组成部分"],["consent","同意"],["considerable","大量的"],["constant","连续的"],["constraints","限制"],["contribution","贡献"],["convention","准则"],["coordination","协调"],["core","核心的"],["corporate","大公司"],["corresponding","相应的"],["criteria","标准"],["deduction","减除"],["demonstrate","证明"],["document","文件"],["dominant","主导的"],["emphasis","重要性"],["ensure","确保"],["excluded","排除"],["framework","框架"],["funds","资金"],["illustrated","给...插图"],["immigration","移民"],["implies","暗示"],["initial","开始的"],["instance","例子"],["interaction","互动"],["justification","证明正确"],["layer","层"],["link","连接"],["location","地点"],["maximum","最大"],["minorities","少数"],["negative","消极的"],["outcomes","结果"],["partnership","合作"],["philosophy","哲学"],["physical","身体的"],["proportion","部分比例"],["publish","出版"],["reaction","反应"],["registered","登记"],["reliance","依靠"],["removed","移开"],["scheme","计划方案"],["sequence","顺序"],["sex","性"],["shift","转换"],["specified","具体说明的"],["sufficient","足够的"],["task","任务"],["technical","技术的"],["techniques","技术"],["technology","技术"],["validity","合法性"],["volume","量"],
+        ["access","获得"],["commitment","承诺"],["dimensions","维度"],["implementation","实施"],["adequate","足够的"],["communication","交流"],["domestic","国内的"],["annual","年度的"],["emerge","出现"],["implications","含意"],["apparent","明显的"],["concentration","浓度"],["error","错误"],["approximate","近似"],["conference","会议"],["ethnic","民族的"],["imposed","强加"],["attitudes","态度"],["contrast","对比"],["goals","目标"],["integration","结合"],["attributed","归因于"],["cycle","循环"],["granted","授予"],["internal","内部"],["civil","国内的"],["debate","辩论"],["hence","因此"],["investigation","调查"],["code","代码"],["despite","尽管"],["hypothesis","假说"],["job","工作"],["label","标签"],["parallel","平行"],["project","项目"],["status","地位"],["mechanism","机制"],["parameters","参数"],["promote","促进"],["stress","压力"],["obvious","明显的"],["phase","阶段"],["regime","政权"],["subsequent","紧随其后的"],["occupational","职业的"],["predicted","预测"],["resolution","决心"],["option","选择"],["principal","主要的"],["retained","保留"],["sum","总量"],["output","产出"],["prior","先前的"],["series","系列"],["summary","总结"],["overall","整体的"],["professional","专业的"],["statistics","统计"],["undertaken","承担"],
+        ["academic","学术的"],["adjustment","调整"],["alter","改变"],["amendment","修订"],["aware","注意到"],["capacity","能力"],["challenge","挑战"],["clause","从句"],["compounds","混合物"],["conflict","矛盾"],["consultation","咨询"],["contact","接触"],["decline","下降"],["discretion","谨慎"],["draft","草稿"],["enable","使...能"],["energy","能量"],["enforcement","强制执行"],["entities","实物"],["equivalent","相等的"],["evolution","进化"],["expansion","扩张"],["exposure","接触"],["external","外部的"],["facilitate","协助"],["fundamental","根本的"],["generated","产生"],["generation","代"],["image","图像"],["liberal","开明的"],["licence","执照"],["logic","逻辑"],["marginal","边缘的"],["medical","医学的"],["mental","精神的"],["modified","修改"],["monitoring","监督"],["network","网络"],["notion","概念"],["objective","客观的"],["orientation","定位"],["perspective","角度"],["precise","精准的"],["prime","主要的"],["psychology","心理学"],["pursue","追逐"],["ratio","比例"],["rejected","拒绝"],["revenue","税收"],["stability","稳定性"],["styles","风格"],["substitution","代替物"],["sustainable","可持续的"],["symbolic","象征的"],["target","目标"],["transition","过渡"],["trend","潮流"],["version","版本"],["welfare","福祉"],["whereas","却"],
+        ["abstract","摘要"],["accurate","准确的"],["acknowledge","承认"],["aggregate","总计"],["allocation","分配"],["assigned","指派"],["attached","粘附"],["author","作者"],["bond","纽带"],["brief","简洁的"],["capable","有能力的"],["cite","引用"],["cooperative","合作的"],["discrimination","歧视"],["display","显示"],["diversity","多样性"],["domain","领域"],["edition","版本"],["enhanced","提高"],["estate","地产"],["exceed","超过"],["expert","专家"],["explicit","明显的"],["federal","联邦的"],["fees","费用"],["flexibility","灵活性"],["furthermore","而且"],["gender","性别"],["ignored","忽视"],["incentive","刺激"],["incidence","发生"],["incorporate","纳入"],["index","索引"],["inhibition","内抑感"],["initiatives","主动性"],["input","输入"],["instructions","指示"],["intelligence","智力"],["interval","间隔"],["lecture","讲座"],["migration","迁徙"],["minimum","最小"],["ministry","部"],["motivation","动机"],["neutral","中立的"],["nevertheless","然而"],["overseas","海外的"],["precede","先于"],["presumption","推测"],["rational","合理的"],["recovery","恢复"],["revealed","揭示"],["scope","范围"],["subsidiary","次要的"],["tapes","带子"],["trace","追踪"],["transformation","蜕变"],["transport","交通"],["underlying","潜在的"],["utility","实用"],
+        ["adaptation","适应"],["adults","成年人"],["advocate","支持"],["aid","帮助"],["channel","渠道"],["chemical","化学的"],["classical","经典的"],["comprehensive","全面的"],["comprise","由…组成"],["confirmed","确定"],["contrary","相反的"],["converted","转换"],["couple","一对"],["decade","十年"],["definite","明确的"],["deny","否认"],["differentiation","区分"],["disposal","丢弃"],["dynamic","动态的"],["eliminate","消除"],["empirical","经验主义的"],["equipment","设备"],["extract","提取"],["file","文件"],["finite","有限的"],["foundation","基础"],["global","全球的"],["grade","成绩"],["guarantee","保证"],["hierarchical","等级结构的"],["identical","相似的"],["ideology","意识形态"],["inferred","推断"],["innovation","创新"],["insert","嵌入"],["intervention","干预"],["isolate","使孤立"],["media","媒体"],["mode","模式"],["paradigm","范例"],["phenomenon","现象"],["priority","优先权"],["prohibited","禁止"],["publication","出版物"],["quotation","引用"],["release","释放"],["reverse","倒退"],["simulation","模仿"],["solely","独自的"],["somewhat","稍微"],["submit","提交"],["successive","连续的"],["survive","幸存"],["thesis","论文"],["topic","主题"],["transmission","传播"],["ultimately","最终地"],["unique","独特的"],["visible","可见的"],["voluntary","自愿的"],
+        ["abandon","放弃"],["accompanied","陪伴"],["accumulation","积累"],["ambiguous","模糊的"],["appendix","附录"],["appreciation","感激"],["arbitrary","武断的"],["automatically","自动的"],["bias","偏见"],["chart","图表"],["clarity","清楚"],["conformity","遵守"],["commodity","商品"],["complement","补充"],["contemporary","现代的"],["contradiction","矛盾"],["crucial","重要的"],["currency","货币"],["denote","指示"],["detected","察觉"],["deviation","偏离"],["displacement","位移"],["dramatic","戏剧的"],["eventually","最后的"],["exhibit","展示"],["exploitation","充分利用"],["fluctuations","波动"],["guidelines","指导"],["highlighted","强调"],["implicit","含蓄的"],["induced","引诱"],["inevitably","不可避免的"],["infrastructure","基础设施"],["inspection","检查"],["intensity","强度"],["manipulation","操控"],["minimised","最小化"],["nuclear","核"],["offset","抵消"],["paragraph","段落"],["plus","加"],["practitioners","从业者"],["predominantly","主导的"],["prospect","前景"],["radical","根本的"],["random","随意的"],["reinforced","加强"],["restore","储存"],["revision","修订"],["schedule","行程表"],["tension","紧张"],["termination","终结"],["theme","主题"],["thereby","因此"],["uniform","不变的"],["vehicle","工具轿车"],["via","通过"],["virtually","几乎"],["widespread","普遍的"],["visual","视觉的"],
+        ["accommodation","住宿"],["analogous","类比的"],["anticipated","预料"],["assurance","确保"],["attained","获得"],["behalf","为了...的利益"],["bulk","体积"],["ceases","停止"],["coherence","协调的"],["coincide","同时发生"],["commenced","开始"],["compatible","兼容的"],["concurrent","同时发生的"],["confinement","限制"],["controversy","争执"],["conversely","相反的"],["device","装置"],["devoted","投入"],["diminished","减少"],["distortion","扭曲"],["duration","持续"],["erosion","腐蚀"],["ethical","道德的"],["format","布局"],["founded","建立"],["inherent","内在的"],["insights","洞察力"],["integral","必需的"],["intermediate","中间的"],["manual","用手的"],["mature","成熟的"],["mediation","调停"],["medium","媒介"],["military","军事的"],["minimal","最小的"],["mutual","双方的"],["norms","惯例"],["overlap","重合"],["passive","消极的"],["portion","比例"],["preliminary","基础的"],["protocol","惯例"],["qualitative","质的"],["refine","提炼"],["relaxed","放松的"],["restraints","限制"],["revolution","革命"],["rigid","严格的"],["route","线路"],["scenario","梗概"],["sphere","球面领域"],["subordinate","下级的"],["supplementary","补充的"],["suspended","暂停"],["team","团队"],["temporary","暂时的"],["trigger","引起"],["unified","统一的"],["violation","违背"],["vision","视力"],
+        ["adjacent","比邻的"],["albeit","尽管"],["assembly","聚集到一起的人"],["collapse","倒塌"],["colleagues","同事"],["compiled","汇编"],["conceived","构思"],["convinced","使信服"],["depression","萧条降低"],["encountered","面临"],["enormous","巨大的"],["forthcoming","即将到来的"],["inclination","倾向"],["integrity","完整/诚实"],["intrinsic","内在的"],["invoked","引起产生"],["levy","征收"],["likewise","同样"],["nonetheless","尽管如此"],["notwithstanding","尽管"],["odd","古怪的"],["ongoing","持续的"],["panel","委员会/小组"],["persistent","坚持不懈的"],["posed","形成构成"],["reluctant","不情愿的"],["so-called","所谓的"],["straightforward","易懂的"],["undergo","经受"],["whereby","借"]
+    ];
+
+    let words = wordPairs.map((pair, idx) => ({
+        id: idx,
+        word: pair[0],
+        meaning: pair[1],
+        errorCount: 0,
+        correctStreak: 0,
+        attemptCount: 0,
+        mastered: false,
+        shownInFirstRound: false
+    }));
+
+    const totalWords = words.length;
+    const allMeanings = words.map(w => w.meaning);
+
+    let currentWordObj = null;
+    let totalErrorsAll = 0;
+    let waitingForAnswer = false;
+    let allWordsSeenCelebrated = false;
+    let firstRoundActive = true;
+    let allMastered = false;
+    let reviewModeType = 'weighted';  // 'weighted' 或 'mistake'
+
+    // DOM
+    const modeLabel = document.getElementById('modeLabel');
+    const progressDisplaySpan = document.getElementById('progressDisplay');
+    const totalErrorsSpan = document.getElementById('totalErrors');
+    const reviewHintSpan = document.getElementById('reviewHint');
+    const currentWordSpan = document.getElementById('currentWord');
+    const masteryTag = document.getElementById('masteryTag');
+    const optionsContainer = document.getElementById('optionsContainer');
+    const feedbackDiv = document.getElementById('feedbackMsg');
+    const resetBtn = document.getElementById('resetBtn');
+    const exportBtn = document.getElementById('exportBtn');
+    const importBtn = document.getElementById('importBtn');
+    const importFileInput = document.getElementById('importFileInput');
+    const weightedModeBtn = document.getElementById('weightedModeBtn');
+    const mistakeModeBtn = document.getElementById('mistakeModeBtn');
+
+    const STORAGE_KEY = 'AWL_MEMORY_TOOL_V1';
+
+    function normalizeImportedWords(wordsData) {
+        for (let w of wordsData) {
+            if (w.attemptCount === undefined) w.attemptCount = 0;
+            if (w.errorCount === undefined) w.errorCount = 0;
+            if (w.correctStreak === undefined) w.correctStreak = 0;
+            if (w.mastered === undefined) w.mastered = false;
+            if (w.shownInFirstRound === undefined) w.shownInFirstRound = false;
+        }
+        return wordsData;
+    }
+
+    function loadFromLocalStorage() {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (!saved) {
+            resetWordsData();
+            totalErrorsAll = 0;
+            firstRoundActive = true;
+            reviewModeType = 'weighted';
+            allWordsSeenCelebrated = false;
+            return false;
+        }
+        try {
+            const data = JSON.parse(saved);
+            if (data.wordsData && data.wordsData.length > 0) {
+                normalizeImportedWords(data.wordsData);
+                words = data.wordsData.map((w, idx) => ({
+                    id: idx,
+                    word: words[idx]?.word || w.word,
+                    meaning: words[idx]?.meaning || w.meaning,
+                    errorCount: w.errorCount,
+                    correctStreak: w.correctStreak,
+                    attemptCount: w.attemptCount,
+                    mastered: w.mastered,
+                    shownInFirstRound: w.shownInFirstRound
+                }));
+                totalErrorsAll = data.totalErrorsAll || 0;
+                allWordsSeenCelebrated = data.allWordsSeenCelebrated || false;
+                reviewModeType = data.reviewModeType === 'mistake' ? 'mistake' : 'weighted';
+                const allShown = words.every(w => w.shownInFirstRound === true);
+                firstRoundActive = !allShown;
+            } else {
+                resetWordsData();
+                totalErrorsAll = 0;
+                firstRoundActive = true;
+                reviewModeType = 'weighted';
+            }
+            return true;
+        } catch(e) { console.warn(e); return false; }
+    }
+
+    function resetWordsData() {
+        words.forEach(w => {
+            w.errorCount = 0;
+            w.correctStreak = 0;
+            w.attemptCount = 0;
+            w.mastered = false;
+            w.shownInFirstRound = false;
+        });
+    }
+
+    function saveToLocalStorage() {
+        const toStore = {
+            wordsData: words.map(w => ({
+                id: w.id,
+                errorCount: w.errorCount,
+                correctStreak: w.correctStreak,
+                attemptCount: w.attemptCount,
+                mastered: w.mastered,
+                shownInFirstRound: w.shownInFirstRound
+            })),
+            totalErrorsAll: totalErrorsAll,
+            allWordsSeenCelebrated: allWordsSeenCelebrated,
+            reviewModeType: reviewModeType
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(toStore));
+    }
+
+    function updateMastery(word) {
+        const needCorrect = (word.errorCount > 0) ? 5 : 3;
+        if (word.correctStreak >= needCorrect && !word.mastered) {
+            word.mastered = true;
+            feedbackDiv.innerHTML = `🎉 恭喜！单词 "${word.word}" 已掌握！ (连续正确${word.correctStreak}次)`;
+            setTimeout(() => {
+                if (feedbackDiv.innerHTML.includes("掌握")) feedbackDiv.innerHTML = "✨ 继续加油！";
+            }, 2000);
+        } else if (word.correctStreak < needCorrect && word.mastered) {
+            word.mastered = false;
+        }
+    }
+
+    function updateStatsUI() {
+        const shownCount = words.filter(w => w.shownInFirstRound).length;
+        const masteredCount = words.filter(w => w.mastered).length;
+        if (firstRoundActive) {
+            progressDisplaySpan.innerText = `${shownCount} / ${totalWords}`;
+            reviewHintSpan.innerText = `第一轮 · 轮询 (未加权)`;
+            modeLabel.innerHTML = '🔵 第一轮 · 轮询';
+            modeLabel.style.background = '#e9ecef';
+            modeLabel.style.color = '#1e4668';
+        } else {
+            progressDisplaySpan.innerText = `${masteredCount} / ${totalWords}`;
+            const modeText = reviewModeType === 'weighted' ? '混合模式 (全未掌握加权)' : '错题模式 (仅错题加权)';
+            reviewHintSpan.innerText = modeText;
+            modeLabel.innerHTML = reviewModeType === 'weighted' ? '🔥 混合加权复习' : '🎯 错题加权复习';
+            modeLabel.style.background = reviewModeType === 'weighted' ? '#ffedd5' : '#fee2e2';
+            modeLabel.style.color = reviewModeType === 'weighted' ? '#9b4d00' : '#b91c1c';
+        }
+        totalErrorsSpan.innerText = totalErrorsAll;
+
+        if (!firstRoundActive) {
+            weightedModeBtn.classList.remove('disabled-mode');
+            mistakeModeBtn.classList.remove('disabled-mode');
+            if (reviewModeType === 'weighted') {
+                weightedModeBtn.classList.add('active');
+                mistakeModeBtn.classList.remove('active');
+            } else {
+                mistakeModeBtn.classList.add('active');
+                weightedModeBtn.classList.remove('active');
+            }
+        } else {
+            weightedModeBtn.classList.add('disabled-mode');
+            mistakeModeBtn.classList.add('disabled-mode');
+            weightedModeBtn.classList.remove('active');
+            mistakeModeBtn.classList.remove('active');
+        }
+
+        if (!firstRoundActive && masteredCount === totalWords && !allMastered) {
+            allMastered = true;
+            feedbackDiv.innerHTML = "🏆 太棒了！你已经掌握了全部570个单词！点击重置可重新开始学习。🏆";
+            feedbackDiv.classList.add('correct-feedback');
+            disableOptions(true);
+        } else if ((firstRoundActive || masteredCount !== totalWords) && allMastered) {
+            allMastered = false;
+            disableOptions(false);
+        }
+        saveToLocalStorage();
+    }
+
+    function disableOptions(disabled) {
+        const btns = document.querySelectorAll('.option-btn');
+        btns.forEach(btn => {
+            if (disabled) {
+                btn.style.pointerEvents = 'none';
+                btn.style.opacity = '0.6';
+            } else {
+                btn.style.pointerEvents = 'auto';
+                btn.style.opacity = '1';
+            }
+        });
+    }
+
+    function checkAllWordsSeen() {
+        const allSeen = words.every(w => w.attemptCount > 0);
+        if (allSeen && !allWordsSeenCelebrated && firstRoundActive) {
+            allWordsSeenCelebrated = true;
+            alert("🎉 祝贺！所有单词都已经至少出现一次！你完成了单词全覆盖，将自动进入复习模式！");
+            firstRoundActive = false;
+            updateStatsUI();
+            loadNextQuestion();
+        }
+    }
+
+    function getNextFirstRoundWord() {
+        const unshown = words.filter(w => !w.shownInFirstRound);
+        if (unshown.length === 0) return null;
+        const randomIndex = Math.floor(Math.random() * unshown.length);
+        return unshown[randomIndex];
+    }
+
+    // 混合模式: 所有未掌握单词加权 (errorCount+1)^2.5
+    function getWeightedRandomWord() {
+        const unmastered = words.filter(w => !w.mastered);
+        if (unmastered.length === 0) return null;
+        const weighted = unmastered.map(w => ({
+            word: w,
+            weight: Math.pow(w.errorCount + 1, 2.5)
+        }));
+        let totalWeight = weighted.reduce((sum, item) => sum + item.weight, 0);
+        let rand = Math.random() * totalWeight;
+        let accum = 0;
+        for (let item of weighted) {
+            accum += item.weight;
+            if (rand <= accum) return item.word;
+        }
+        return weighted[0]?.word || null;
+    }
+
+    // 错题模式: 仅从未掌握且有错误次数的单词中加权随机 (权重 = errorCount+1，更加聚焦错题)
+    function getMistakeWeightedWord() {
+        const mistakeWords = words.filter(w => !w.mastered && w.errorCount > 0);
+        if (mistakeWords.length === 0) return null;
+        // 加权: 错误次数越高权重越大，采用 (errorCount+1)^2 让错题更突出
+        const weighted = mistakeWords.map(w => ({
+            word: w,
+            weight: Math.pow(w.errorCount + 1, 2)
+        }));
+        let totalWeight = weighted.reduce((sum, item) => sum + item.weight, 0);
+        let rand = Math.random() * totalWeight;
+        let accum = 0;
+        for (let item of weighted) {
+            accum += item.weight;
+            if (rand <= accum) return item.word;
+        }
+        return weighted[0]?.word || null;
+    }
+
+    function getReviewWordByMode() {
+        if (reviewModeType === 'weighted') {
+            return getWeightedRandomWord();
+        } else {
+            const mistakeWord = getMistakeWeightedWord();
+            if (!mistakeWord) {
+                // 没有错题，弹出提示并自动切换回混合模式
+                alert("⚠️ 当前没有错题（所有未掌握单词均无错误记录），自动切换至「混合模式」继续复习。");
+                reviewModeType = 'weighted';
+                updateStatsUI();
+                // 递归调用自身，重新从混合模式取词
+                return getWeightedRandomWord();
+            }
+            return mistakeWord;
+        }
+    }
+
+    function getRandomDistractors(correctMeaning, count = 3) {
+        const candidates = allMeanings.filter(m => m !== correctMeaning);
+        const shuffled = [...candidates];
+        for (let i = shuffled.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+        return shuffled.slice(0, count);
+    }
+
+    function generateOptions(currentWord) {
+        const correct = currentWord.meaning;
+        let distractors = getRandomDistractors(correct, 3);
+        while (distractors.length < 3) distractors.push("待定释义");
+        const options = [correct, ...distractors];
+        for (let i = options.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [options[i], options[j]] = [options[j], options[i]];
+        }
+        return options;
+    }
+
+    function renderCurrentWord() {
+        if (!currentWordObj) return;
+        currentWordSpan.innerText = currentWordObj.word;
+        if (currentWordObj.mastered) {
+            masteryTag.innerHTML = '<span class="mastered-badge">✅ 已掌握</span>';
+        } else {
+            const need = currentWordObj.errorCount > 0 ? 5 : 3;
+            masteryTag.innerHTML = `<span style="font-size:0.75rem; color:#555;">📈 连续正确: ${currentWordObj.correctStreak} / ${need}</span>`;
+        }
+        const opts = generateOptions(currentWordObj);
+        optionsContainer.innerHTML = '';
+        opts.forEach(opt => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.innerText = opt;
+            btn.addEventListener('click', () => handleAnswer(opt, currentWordObj.meaning));
+            optionsContainer.appendChild(btn);
+        });
+        waitingForAnswer = false;
+        if (allMastered) disableOptions(true);
+    }
+
+    function handleAnswer(selectedMeaning, correctMeaning) {
+        if (waitingForAnswer) return;
+        if (allMastered) {
+            feedbackDiv.innerHTML = "🎯 你已经掌握了所有单词！点击重置可重新开始。";
+            return;
+        }
+        waitingForAnswer = true;
+        const isCorrect = (selectedMeaning === correctMeaning);
+        currentWordObj.attemptCount += 1;
+        if (!isCorrect) {
+            currentWordObj.errorCount += 1;
+            totalErrorsAll += 1;
+            currentWordObj.correctStreak = 0;
+            currentWordObj.mastered = false;
+            feedbackDiv.innerHTML = `❌ 错误！ "${currentWordObj.word}" 的正确释义是：「${correctMeaning}」。 错误次数+1，连续正确归零。`;
+            feedbackDiv.classList.add('wrong-feedback');
+            setTimeout(() => feedbackDiv.classList.remove('wrong-feedback'), 800);
+        } else {
+            currentWordObj.correctStreak += 1;
+            feedbackDiv.innerHTML = `✅ 正确！ 「${correctMeaning}」 连续正确已达 ${currentWordObj.correctStreak} 次。`;
+            feedbackDiv.classList.add('correct-feedback');
+            setTimeout(() => feedbackDiv.classList.remove('correct-feedback'), 600);
+            updateMastery(currentWordObj);
+        }
+        if (firstRoundActive && !currentWordObj.shownInFirstRound) {
+            currentWordObj.shownInFirstRound = true;
+        }
+        updateStatsUI();
+        checkAllWordsSeen();
+        setTimeout(() => {
+            loadNextQuestion();
+        }, 600);
+    }
+
+    function loadNextQuestion() {
+        if (allMastered) return;
+        if (firstRoundActive) {
+            let nextWord = getNextFirstRoundWord();
+            if (nextWord) {
+                currentWordObj = nextWord;
+                renderCurrentWord();
+                updateStatsUI();
+                const allShown = words.every(w => w.shownInFirstRound === true);
+                if (allShown) {
+                    firstRoundActive = false;
+                    updateStatsUI();
+                    feedbackDiv.innerHTML = "🎉 恭喜！第一轮全覆盖完成！现在可随时切换「混合模式」或「错题模式」进行复习。";
+                }
+                return;
+            } else {
+                firstRoundActive = false;
+                updateStatsUI();
+                loadNextQuestion();
+                return;
+            }
+        } else {
+            let nextWord = getReviewWordByMode();
+            if (!nextWord) {
+                if (words.filter(w => !w.mastered).length === 0) allMastered = true;
+                updateStatsUI();
+                return;
+            }
+            currentWordObj = nextWord;
+            renderCurrentWord();
+            updateStatsUI();
+        }
+    }
+
+    function resetEverything() {
+        words.forEach(w => {
+            w.errorCount = 0;
+            w.correctStreak = 0;
+            w.attemptCount = 0;
+            w.mastered = false;
+            w.shownInFirstRound = false;
+        });
+        totalErrorsAll = 0;
+        allWordsSeenCelebrated = false;
+        firstRoundActive = true;
+        allMastered = false;
+        reviewModeType = 'weighted';
+        disableOptions(false);
+        const unshown = words.filter(w => !w.shownInFirstRound);
+        if (unshown.length) currentWordObj = unshown[Math.floor(Math.random() * unshown.length)];
+        else currentWordObj = words[0];
+        renderCurrentWord();
+        updateStatsUI();
+        feedbackDiv.innerHTML = '🔄 已重置所有进度！从第一轮轮询开始。';
+        setTimeout(() => {
+            feedbackDiv.classList.add('correct-feedback');
+            setTimeout(() => feedbackDiv.classList.remove('correct-feedback'), 1500);
+        }, 100);
+        waitingForAnswer = false;
+        saveToLocalStorage();
+    }
+
+    function exportProgress() {
+        const data = localStorage.getItem(STORAGE_KEY);
+        if (!data) { alert('没有找到任何学习记录'); return; }
+        const blob = new Blob([data], {type: 'application/json'});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `awl_progress_${new Date().toISOString().slice(0,19)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        alert('记录已导出为 JSON 文件');
+    }
+
+    function importProgress(file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            try {
+                let importedData = JSON.parse(e.target.result);
+                if (importedData.wordsData && Array.isArray(importedData.wordsData)) {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(importedData));
+                    alert('导入成功，即将刷新页面');
+                    location.reload();
+                } else {
+                    alert('文件格式不正确，缺少 wordsData');
+                }
+            } catch(err) {
+                alert('解析失败，请确保是有效的 JSON 文件');
+            }
+        };
+        reader.readAsText(file);
+    }
+
+    function switchReviewMode(mode) {
+        if (firstRoundActive) return;
+        if (mode === 'weighted') {
+            reviewModeType = 'weighted';
+        } else if (mode === 'mistake') {
+            reviewModeType = 'mistake';
+        }
+        updateStatsUI();
+        // 切换模式后立刻重新加载题目（如果当前没有等待）
+        if (!firstRoundActive && currentWordObj) {
+            loadNextQuestion();
+        }
+        saveToLocalStorage();
+    }
+
+    weightedModeBtn.addEventListener('click', () => switchReviewMode('weighted'));
+    mistakeModeBtn.addEventListener('click', () => switchReviewMode('mistake'));
+    resetBtn.addEventListener('click', resetEverything);
+    exportBtn.addEventListener('click', exportProgress);
+    importBtn.addEventListener('click', () => importFileInput.click());
+    importFileInput.addEventListener('change', (e) => {
+        if (e.target.files.length) {
+            importProgress(e.target.files[0]);
+            importFileInput.value = '';
+        }
+    });
+
+    function init() {
+        loadFromLocalStorage();
+        const allShown = words.every(w => w.shownInFirstRound === true);
+        firstRoundActive = !allShown;
+        if (firstRoundActive) {
+            if (!currentWordObj) {
+                const unshown = words.filter(w => !w.shownInFirstRound);
+                if (unshown.length) currentWordObj = unshown[Math.floor(Math.random() * unshown.length)];
+                else currentWordObj = words[0];
+            }
+        } else {
+            if (!currentWordObj) currentWordObj = words[0];
+        }
+        renderCurrentWord();
+        updateStatsUI();
+        checkAllWordsSeen();
+        if (!firstRoundActive && words.filter(w => w.mastered).length === totalWords) {
+            allMastered = true;
+            disableOptions(true);
+            feedbackDiv.innerHTML = "🏆 你已经掌握了全部单词！点击重置可重新开始。";
+        }
+    }
+    init();
+</script>
+</body>
+</html>
